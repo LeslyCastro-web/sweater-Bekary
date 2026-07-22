@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sweet World Bakery - Los mejores postres internacionales con diseños exclusivos y sabor inigualable.">
+    <meta name="keywords" content="pastelería, repostería, postres, pasteles, cheesecake, dulces">
+    <meta name="author" content="Sweet World Bakery">
+    <title>Sweet World Bakery 🍰</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <style>
+        /* CONFIGURACIÓN GENERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', serif; /* Letra elegante base */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fff0f5;
+            overflow-x: hidden;
+            color: #444;
+        }
+
+        /* 1. ANIMACIÓN: BOUNCE (Login) */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* 2. ANIMACIÓN: PULSE (Logo) */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* 3. ANIMACIÓN: ZOOM (Hero Background) */
+        @keyframes zoom {
+            from { background-size: 100%; }
+            to { background-size: 115%; }
+        }
+
+        /* 4. ANIMACIÓN: SLIDEDOWN (Títulos principales) */
+        @keyframes slideDown {
+            from { transform: translateY(-70px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* 5. ANIMACIÓN: GLOW (Botón principal) */
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #ff4f81; }
+            to { box-shadow: 0 0 25px #ff004c; }
+        }
+
+        /* 6. ANIMACIÓN: RAINBOW (Anuncios dinámicos) */
+        @keyframes rainbow {
+            0% { background: #ffd6e7; }
+            50% { background: #ffccd5; }
+            100% { background: #ffd6e7; }
+        }
+
+        /* 7. ANIMACIÓN: FLOAT (Tarjetas de productos) */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 8. ANIMACIÓN: FADEIN (Carga de elementos) */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* 9. ANIMACIÓN: SHAKE (Error en Login) */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+
+        /* 10. ANIMACIÓN: ROTATEHOVER (Efecto interactivo en botones redondos) */
+        @keyframes rotateHover {
+            to { transform: rotate(360deg); }
+        }
+
+        /* PANTALLA DE LOGIN */
+        #login {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffd6e7, #fff0f5);
+            display: flex; /* FLEXBOX */
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: 0.5s;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: bounce 3s infinite;
+        }
+
+        .login-box h2 {
+            font-family: 'Great Vibes', cursive; /* Letra cursiva muy fluida */
+            font-size: 40px;
+            color: #ff4f81;
+            margin-bottom: 20px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ffccd5;
+            border-radius: 10px;
+            background: #ffe4ec;
+            outline: none;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #ff4f81;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .login-box button:hover {
+            background: #ff004c;
+            box-shadow: 0 5px 15px rgba(255, 79, 129, 0.4);
+        }
+
+        #mensaje {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .error-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* HEADER & NAVEGACIÓN (FLEXBOX Avanzado) */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 38px;
+            font-weight: bold;
+            color: #ff4f81;
+            animation: pulse 2.5s infinite;
+        }
+
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ff4f81;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff004c;
+            border-bottom: 2px solid #ff004c;
+        }
+
+        .search {
+            padding: 10px 20px;
+            border: 1px solid #ffccd5;
+            border-radius: 25px;
+            background: #ffe4ec;
+            outline: none;
+            width: 220px;
+            transition: 0.3s;
+        }
+
+        .search:focus {
+            width: 280px;
+            background: #fff;
+            border-color: #ff4f81;
+        }
+
+        /* SIDEBAR INTERACTIVO */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 25%;
+            background: rgba(255, 214, 231, 0.9);
+            padding: 15px 10px;
+            border-radius: 0 20px 20px 0;
+            z-index: 999;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar a {
+            display: block;
+            margin: 15px 0;
+            text-decoration: none;
+            color: #ff4f81;
+            font-weight: bold;
+            font-size: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            transform: scale(1.2) translateX(5px);
+            color: #ff004c;
+        }
+
+        /* SECCIÓN HERO PRINCIPAL */
+        .hero {
+            height: 75vh;
+            background: linear-gradient(rgba(255, 182, 193, 0.4), rgba(255, 182, 193, 0.4)),
+                        url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            animation: zoom 12s infinite alternate ease-in-out;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 85px;
+            color: white;
+            text-shadow: 3px 3px 12px rgba(0,0,0,0.4);
+            animation: slideDown 1.5s ease-out;
+        }
+
+        .hero p {
+            font-size: 26px;
+            color: white;
+            font-style: italic;
+            text-shadow: 1px 1px 8px rgba(0,0,0,0.4);
+            margin-top: 10px;
+        }
+
+        .hero button {
+            margin-top: 25px;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 30px;
+            background: #ff4f81;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            animation: glow 2s infinite alternate;
+        }
+
+        .hero button:hover {
+            transform: scale(1.05);
+            background: #ff004c;
+        }
+
+        /* PUBLICIDAD / ADS */
+        .ads {
+            background: #ffd6e7;
+            padding: 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff004c;
+            animation: rainbow 6s infinite;
+            border-bottom: 2px dashed #ff4f81;
+        }
+
+        /* TÍTULOS DE SECCIÓN */
+        .section-title {
+            text-align: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 60px;
+            color: #ff4f81;
+            margin: 50px 0 20px;
+        }
+
+        /* IMAGEN GIGANTE DE POSTRE ELEGANTE */
+        .giant-banner-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            animation: fadeIn 2s ease;
+        }
+
+        .giant-cake-img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            border-radius: 25px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+            border: 8px solid white;
+            transition: transform 0.5s ease;
+        }
+
+        .giant-cake-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* GRID AVANZADO PARA LOS POSTRES */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            padding: 40px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        /* TARJETAS / CARDS CON EFECTOS */
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            transition: 0.4s ease;
+            animation: float 5s infinite ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 30px rgba(255, 79, 129, 0.15);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.1) rotate(1deg);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 38px;
+            color: #ff4f81;
+            margin-bottom: 5px;
+        }
+
+        .card-content h4 {
+            margin-bottom: 15px;
+            color: #999;
+            font-style: italic;
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        .card-content p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* SECCIÓN VIDEOS EN GRID */
+        .videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        iframe {
+            width: 100%;
+            height: 250px;
+            border: 4px solid white;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        iframe:hover {
+            transform: scale(1.03);
+            border-color: #ffd6e7;
+        }
+
+        /* SECCIÓN CONTACTO Y FORMULARIO */
+        .contact {
+            padding: 60px 20px;
+            background: #fff7fa;
+            text-align: center;
+        }
+
+        .contact form {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .contact input,
+        .contact textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #ffccd5;
+            border-radius: 10px;
+            background: #ffe4ec;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .contact input:focus,
+        .contact textarea:focus {
+            background: white;
+            border-color: #ff4f81;
+            box-shadow: 0 0 8px rgba(255, 79, 129, 0.2);
+        }
+
+        .contact button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background: #ff4f81;
+            color: white;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact button:hover {
+            background: #ff004c;
+            transform: scale(1.02);
+        }
+
+        #form-message {
+            margin-top: 15px;
+            font-weight: bold;
+            color: green;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #ffb6c1;
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        footer h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            font-size: 16px;
+            font-style: italic;
+        }
+
+        /* ADAPTABILIDAD RESPONSIVE */
+        @media(max-width: 768px) {
+            header { padding: 15px 20px; }
+            nav { flex-direction: column; gap: 15px; }
+            .nav-center { flex-direction: column; width: 100%; gap: 15px; }
+            nav ul { justify-content: center; width: 100%; }
+            .search { width: 100%; }
+            .hero h1 { font-size: 50px; }
+            .giant-cake-img { height: 320px; }
+            .sidebar { display: none; }
+            .section-title { font-size: 42px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="login">
+        <div class="login-box" id="loginBox">
+            <h2>Sweet World Bakery 🍰</h2>
+            <input type="text" id="usuario" placeholder="Introduce Usuario (admin)">
+            <input type="password" id="contrasena" placeholder="Introduce Contraseña (1234)">
+            <button onclick="entrar()">Ingresar al Sistema</button>
+            <p id="mensaje"></p>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <a href="#inicio">✨ Inicio</a>
+        <a href="#galeria">📸 Banner</a>
+        <a href="#postres">🍰 Postres</a>
+        <a href="#videos">🎬 Videos</a>
+        <a href="#contacto">💌 Contacto</a>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">Sweet World Bakery</div>
+            <div class="nav-center">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#postres">Postres</a></li>
+                    <li><a href="#videos">Videos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <input type="text" class="search" id="searchBar" onkeyup="buscarPostre()" placeholder="Buscar postre por nombre...">
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Sweet World Bakery</h1>
+        <p>Los mejores y más selectos postres del mundo recopilados para ti</p>
+        <button onclick="document.getElementById('postres').scrollIntoView();">Explorar Menú</button>
+    </section>
+
+    <div class="ads">
+        ✨ 🍩 ¡Promoción Especial! ¡Usa el código SWEET20 para obtener un 20% de descuento en repostería fina esta semana! 🍩 ✨
+    </div>
+
+    <h1 class="section-title" id="galeria">Nuestra Obra Maestra</h1>
+    <div class="giant-banner-container">
+        <img class="giant-cake-img" src="https://images.unsplash.com/photo-1535141192574-5d4897c13636?q=80&w=1200&auto=format&fit=crop" alt="Pastel Gigante de Alta Repostería">
+    </div>
+
+    <h1 class="section-title" id="postres">Exquisiteces Internacionales</h1>
+    
+    <div class="grid" id="gridPostres">
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=1" alt="Cheesecake"></div>
+            <div class="card-content">
+                <h2>Cheesecake</h2>
+                <h4>Estados Unidos</h4>
+                <p>
+                    1. El auténtico New York cheesecake es mundialmente famoso.<br>
+                    2. Cuenta con una base crujiente hecha de galletas trituradas.<br>
+                    3. El relleno principal está hecho a base de cremoso queso crema.<br>
+                    4. Se hornea lentamente para conseguir una textura perfecta.<br>
+                    5. Se suele decorar con una brillante mermelada de frutos rojos.<br>
+                    6. Se sirve completamente frío para acentuar su rico sabor.<br>
+                    7. Es un postre denso, suave y altamente sofisticado.<br>
+                    8. Ideal para acompañar con un buen café expreso caliente.<br>
+                    9. Su popularidad creció enormemente en los años setenta.<br>
+                    10. Es el rey indiscutible de las vitrinas de repostería.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=2" alt="Tiramisú"></div>
+            <div class="card-content">
+                <h2>Tiramisú</h2>
+                <h4>Italia</h4>
+                <p>
+                    1. El tiramisú es un emblema de la dulzura italiana.<br>
+                    2. Se compone de capas alternadas de bizcochos de soletilla.<br>
+                    3. Los bizcochos se humedecen con café expreso fuerte.<br>
+                    4. Su crema suave se prepara con el famoso queso mascarpone.<br>
+                    5. Se espolvorea una capa generosa de cacao puro encima.<br>
+                    6. No requiere de horneado, se cuaja directo en refrigeración.<br>
+                    7. El contraste entre el amargor del café y el dulce es genial.<br>
+                    8. Su nombre significa literalmente "levántame el ánimo".<br>
+                    9. Es el broche de oro ideal para cualquier cena italiana.<br>
+                    10. Un postre con texturas que se derriten en tu boca.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=3" alt="Macarons"></div>
+            <div class="card-content">
+                <h2>Macarons</h2>
+                <h4>Francia</h4>
+                <p>
+                    1. Los macarons son pequeñas joyas de la pastelería francesa.<br>
+                    2. Se elaboran minuciosamente usando harina de almendras finas.<br>
+                    3. Tienen una cubierta crujiente exterior y un centro tierno.<br>
+                    4. Se rellenan de ganache, crema de mantequilla o mermeladas.<br>
+                    5. Requieren una técnica de horneado sumamente precisa.<br>
+                    6. Destacan visualmente por sus llamativos colores pasteles.<br>
+                    7. Son ligeros, delicados y perfectos para regalar.<br>
+                    8. Nacieron originalmente en los conventos de la hermosa Italia.<br>
+                    9. Francia los perfeccionó dándoles su estructura actual.<br>
+                    10. Son considerados el dulce más chic del mundo entero.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=4" alt="Gelato"></div>
+            <div class="card-content">
+                <h2>Gelato</h2>
+                <h4>Italia</h4>
+                <p>
+                    1. El auténtico gelato italiano es diferente al helado común.<br>
+                    2. Contiene un porcentaje mucho menor de grasa láctea.<br>
+                    3. Se incorpora aire de manera muy lenta al procesarlo.<br>
+                    4. Esto le otorga una consistencia increíblemente cremosa.<br>
+                    5. Se sirve a una temperatura ligeramente más templada.<br>
+                    6. Sus sabores artesanales usan frutas e ingredientes frescos.<br>
+                    7. Es un postre refrescante ideal para los días calurosos.<br>
+                    8. Las heladerías artesanales lo elaboran diariamente.<br>
+                    9. Su herencia se remonta a la época del Renacimiento.<br>
+                    10. Probarlo te da una experiencia gastronómica inigualable.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=5" alt="Tres Leches"></div>
+            <div class="card-content">
+                <h2>Tres Leches</h2>
+                <h4>Latinoamérica</h4>
+                <p>
+                    1. El pastel de tres leches es una delicia tradicional.<br>
+                    2. Se basa en un bizcocho esponjoso relleno de burbujas.<br>
+                    3. Se remoja por horas en una mezcla de tres lácteos.<br>
+                    4. Lleva leche evaporada, crema de leche y condensada.<br>
+                    5. Adquiere una textura sumamente jugosa y húmeda.<br>
+                    6. Se decora elegantemente con un merengue blanco y canela.<br>
+                    7. Es muy popular en los cumpleaños y bodas latinas.<br>
+                    8. Cada bocado libera un almíbar lácteo espectacular.<br>
+                    9. Debe permanecer en refrigeración constante antes de servir.<br>
+                    10. Un favorito indiscutible por su increíble dulzura.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=6" alt="Crème Brûlée"></div>
+            <div class="card-content">
+                <h2>Crème Brûlée</h2>
+                <h4>Francia</h4>
+                <p>
+                    1. Significa literalmente "crema quemada" en idioma francés.<br>
+                    2. Consiste en una rica base de crema pastelera sedosa.<br>
+                    3. Se aromatiza tradicionalmente con vainas de vainilla natural.<br>
+                    4. Se coloca azúcar en la superficie justo antes de servir.<br>
+                    5. El azúcar se carameliza velozmente usando un soplete.<br>
+                    6. Se crea una fina y crujiente capa de caramelo dorado.<br>
+                    7. El comensal debe romper la capa endurecida con la cuchara.<br>
+                    8. Ofrece un espectacular contraste entre frío y caliente.<br>
+                    9. Es elegante, sofisticado e infaltable en alta cocina.<br>
+                    10. Su textura es un placer absoluto para el paladar.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=7" alt="Selva Negra"></div>
+            <div class="card-content">
+                <h2>Selva Negra</h2>
+                <h4>Alemania</h4>
+                <p>
+                    1. Es una de las tartas alemanas con mayor renombre internacional.<br>
+                    2. Está conformada por capas de bizcocho esponjoso de chocolate.<br>
+                    3. Los bizcochos se empapan finamente con licor de cerezas.<br>
+                    4. El relleno incluye abundante crema batida ligera y cerezas.<br>
+                    5. Se cubre exteriormente con más crema y virutas de chocolate.<br>
+                    6. Su nombre rinde homenaje a un misterioso bosque alemán.<br>
+                    7. Posee un sabor balanceado, no resulta empalagosa.<br>
+                    8. Es vistosa, imponente y óptima para grandes fiestas.<br>
+                    9. Cada porción combina el chocolate amargo con la fruta.<br>
+                    10. Un clásico europeo amado por los amantes del cacao.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=8" alt="Pavlova"></div>
+            <div class="card-content">
+                <h2>Pavlova</h2>
+                <h4>Nueva Zelanda</h4>
+                <p>
+                    1. Este postre fue creado en honor a una famosa bailarina.<br>
+                    2. Su base es un disco horneado hecho de merengue blanco.<br>
+                    3. Es crujiente por fuera y con centro esponjoso tipo nube.<br>
+                    4. Se corona con crema montada sin azúcar añadida.<br>
+                    5. Se decora encima con abundantes frutas ácidas frescas.<br>
+                    6. Suelen usarse fresas, kiwi, frambuesas y fruta de la pasión.<br>
+                    7. Posee un aspecto visual sumamente etéreo, sutil y bello.<br>
+                    8. Es ligera e ideal para culminar un menú abundante.<br>
+                    9. Existe disputa histórica sobre su origen geográfico real.<br>
+                    10. Una delicia que cautiva por su elegancia y ligereza.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=9" alt="Churros"></div>
+            <div class="card-content">
+                <h2>Churros</h2>
+                <h4>España</h4>
+                <p>
+                    1. Los churros son un dulce crujiente sumamente popular.<br>
+                    2. La masa simple se elabora con agua, harina y sal.<br>
+                    3. Se extruye usando una manga con boquilla con forma de estrella.<br>
+                    4. Se fríen en abundante aceite limpio hasta quedar dorados.<br>
+                    5. Al salir se rebozan con azúcar y canela molida.<br>
+                    6. Se consumen tradicionalmente calientes durante el desayuno.<br>
+                    7. Se acompañan siempre de una taza de chocolate espeso.<br>
+                    8. Son un clásico de las ferias y tardes lluviosas.<br>
+                    9. Su textura crujiente exterior es sumamente adictiva.<br>
+                    10. Un postre tradicional que reconforta el corazón de todos.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=10" alt="Tartaleta de Limón"></div>
+            <div class="card-content">
+                <h2>Tartaleta de Limón</h2>
+                <h4>Inglaterra</h4>
+                <p>
+                    1. Ofrece un equilibrio perfecto entre la acidez y el dulce.<br>
+                    2. Su base es una masa quebrada crujiente horneada a la perfección.<br>
+                    3. El relleno es una crema suave infundida con zumo de limón.<br>
+                    4. Se corona habitualmente con picos dorados de merengue suizo.<br>
+                    5. El merengue se tuesta ligeramente para un acabado estético.<br>
+                    6. Su presentación individual luce hermosa en las mesas de dulces.<br>
+                    7. Es refrescante e ideal para los amantes de los cítricos.<br>
+                    8. La combinación de texturas entre crujiente y suave es genial.<br>
+                    9. Se originó en los banquetes de la Inglaterra medieval.<br>
+                    10. Sigue siendo una de las opciones favoritas en las meriendas.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=11" alt="Baklava"></div>
+            <div class="card-content">
+                <h2>Baklava</h2>
+                <h4>Turquía</h4>
+                <p>
+                    1. Es el pastelito más icónico de la gastronomía de Oriente.<br>
+                    2. Formado por finas capas superpuestas de crujiente masa filo.<br>
+                    3. Las capas se rellenan con una mezcla de frutos secos triturados.<br>
+                    4. Se usan principalmente pistachos, nueces tiernas y almendras.<br>
+                    5. Una vez horneado, se baña por completo en un almíbar aromático.<br>
+                    6. El almíbar suele llevar miel pura y agua de rosas exquisita.<br>
+                    7. Posee una textura crujiente increíble y un sabor muy intenso.<br>
+                    8. Se corta tradicionalmente en formas geométricas de rombos.<br>
+                    9. Es ideal para degustar junto a un café turco bien fuerte.<br>
+                    10. Un postre histórico que evoca los palacios de los sultanes.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=12" alt="Fondant de Chocolate"></div>
+            <div class="card-content">
+                <h2>Volcán de Chocolate</h2>
+                <h4>Francia</h4>
+                <p>
+                    1. También conocido mundialmente como coulant o fondant de chocolate.<br>
+                    2. Es un pequeño bizcocho horneado de forma muy controlada.<br>
+                    3. Su exterior se cocina perfectamente manteniendo una estructura firme.<br>
+                    4. El secreto radica en dejar el centro completamente líquido.<br>
+                    5. Al cortar el bizcocho con la cuchara, el chocolate brota.<br>
+                    6. Genera un efecto visual espectacular simulando lava volcánica.<br>
+                    7. Se elabora utilizando chocolates negros con alto porcentaje de cacao.<br>
+                    8. Se sirve caliente acompañado por una bola de helado de vainilla.<br>
+                    9. El choque térmico entre caliente y frío en boca es sensacional.<br>
+                    10. El sueño hecho realidad para todo apasionado del chocolate.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=13" alt="Flan de Caramelo"></div>
+            <div class="card-content">
+                <h2>Flan de Caramelo</h2>
+                <h4>España</h4>
+                <p>
+                    1. El flan es un postre tradicional casero por excelencia.<br>
+                    2. Se elabora combinando huevos enteros, leche y azúcar común.<br>
+                    3. Se cocina lentamente al baño María dentro del horno.<br>
+                    4. El molde se baña previamente con caramelo líquido dorado.<br>
+                    5. Al desmoldarlo, el caramelo baña toda la superficie superior.<br>
+                    6. Posee una textura gelatinosa, suave, ligera y muy temblorosa.<br>
+                    7. Es económico, sencillo y reconfortante en cualquier momento.<br>
+                    8. Sus raíces históricas se remontan al antiguo Imperio Romano.<br>
+                    9. Se suele acompañar con una cucharada extra de dulce de leche.<br>
+                    10. Un postre nostálgico que nunca pasará de moda en los hogares.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=14" alt="Mochi"></div>
+            <div class="card-content">
+                <h2>Mochi</h2>
+                <h4>Japón</h4>
+                <p>
+                    1. El mochi es un dulce japonés tradicional muy singular.<br>
+                    2. Se confecciona moldeando una masa hecha de arroz glutinoso.<br>
+                    3. El arroz se machaca intensamente hasta quedar elástico.<br>
+                    4. Tiene una textura sumamente gomosa, suave y masticable.<br>
+                    5. Tradicionalmente se rellena con pasta dulce de judías rojas.<br>
+                    6. Las versiones modernas se rellenan con helados de sabores.<br>
+                    7. Es redondo, pequeño y viene espolvoreado con almidón.<br>
+                    8. Es el postre estrella durante las celebraciones de año nuevo.<br>
+                    9. Su elaboración es considerada un arte ritual en Japón.<br>
+                    10. Ofrece una experiencia única para paladares curiosos.<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-container"><img src="https://picsum.photos/500/300?random=15" alt="Tarta de Santiago"></div>
+            <div class="card-content">
+                <h2>Tarta de Santiago</h2>
+                <h4>España</h4>
+                <p>
+                    1. Es una tarta tradicional gallega con siglos de historia.<br>
+                    2. Su ingrediente principal y estrella son las almendras molidas.<br>
+                    3. Curiosamente, la receta original no lleva nada de harina.<br>
+                    4. Esto la convierte en un postre denso, húmedo y perfumado.<br>
+                    5. Se aromatiza usando ralladura de limón fresco y canela.<br>
+                    6. Se adorna espolvoreando azúcar glass sobre la superficie.<br>
+                    7. Se usa una plantilla para dejar la silueta de la Cruz de Santiago.<br>
+                    8. Posee un hermoso color dorado en su interior al cortarla.<br>
+                    9. Es el dulce típico que compran los peregrinos del Camino.<br>
+                    10. Un postre rústico, sublime y lleno de tradición europea.<br>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <h1 class="section-title" id="videos">Videos de Repostería</h1>
+    <div class="videos">
+        <iframe src="https://www.youtube.com/embed/kRCH8kD1GD0"></iframe>
+        <iframe src="https://www.youtube.com/embed/7p9Y0xP8K5Q"></iframe>
+        <iframe src="https://www.youtube.com/embed/4aZr5hZXP_s"></iframe>
+        <iframe src="https://www.youtube.com/embed/9No-FiEInLA"></iframe>
+        <iframe src="https://www.youtube.com/embed/1APZ3vYbB8Q"></iframe>
+    </div>
+
+    <section class="contact" id="contacto">
+        <h1 class="section-title">Contáctanos</h1>
+        <form id="contactForm" onsubmit="enviarMensaje(event)">
+            <input type="text" id="nombreForm" placeholder="Tu Nombre Completo" required>
+            <input type="email" id="correoForm" placeholder="Tu Correo Electrónico" required>
+            <textarea id="mensajeForm" rows="5" placeholder="Escribe tu mensaje o pedido aquí..." required></textarea>
+            <button type="submit">Enviar Mensaje</button>
+            <p id="form-message"></p>
+        </form>
+    </section>
+
+    <footer>
+        <h2>Sweet World Bakery 🍰</h2>
+        <p>Sitio Web Profesional Desarrollado con HTML5, CSS3 Avanzado (Flexbox & Grid) y JavaScript Dinámico.</p>
+    </footer>
+
+    <script>
+        // 1. SISTEMA DE LOGIN CON VALIDACIÓN Y ANIMACIÓN ERROR
+        function entrar() {
+            let usuario = document.getElementById("usuario").value;
+            let contrasena = document.getElementById("contrasena").value;
+            let loginBox = document.getElementById("loginBox");
+            let mensaje = document.getElementById("mensaje");
+
+            if (usuario === "admin" && contrasena === "1234") {
+                document.getElementById("login").style.opacity = "0";
+                setTimeout(() => {
+                    document.getElementById("login").style.display = "none";
+                }, 500);
+            } else {
+                mensaje.innerHTML = "❌ Usuario o contraseña incorrectos";
+                mensaje.style.color = "#ff004c";
+                
+                // Aplicar animación de sacudida (Shake) si falla
+                loginBox.classList.add("error-shake");
+                setTimeout(() => {
+                    loginBox.classList.remove("error-shake");
+                }, 400);
+            }
+        }
+
+        // 2. BUSCADOR INTERACTIVO EN TIEMPO REAL
+        function buscarPostre() {
+            let input = document.getElementById("searchBar").value.toLowerCase();
+            let cards = document.getElementsByClassName("card");
+
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getElementsByTagName("h2")[0].innerText.toLowerCase();
+                if (title.includes(input)) {
+                    cards[i].style.display = ""; // Muestra
+                } else {
+                    cards[i].style.display = "none"; // Oculta
+                }
+            }
+        }
+
+        // 3. FORMULARIO INTERACTIVO DE CONTACTO
+        function enviarMensaje(event) {
+            event.preventDefault(); // Evita recargar la página
+            let nombre = document.getElementById("nombreForm").value;
+            let feedback = document.getElementById("form-message");
+
+            feedback.innerHTML = "✨ ¡Gracias por escribirnos, " + nombre + "! Tu mensaje ha sido enviado con éxito.";
+            feedback.style.color = "green";
+
+            // Limpiar campos del formulario
+            document.getElementById("contactForm").reset();
+        }
+    </script>
+</body>
+</html>
